@@ -1,0 +1,21 @@
+configuration,topic,reference_similarity_pct,style_match_pct,sentence_length_mae,latency_ms
+Baseline (No Memory),How creators can avoid burnout with a repeatable writing system,9.1,57.1,2.4,0.02
+Knowledge-Only (RAG),How creators can avoid burnout with a repeatable writing system,85.9,80.2,1.8,0.04
+Style-Only,How creators can avoid burnout with a repeatable writing system,11.0,59.1,2.6,0.02
+PersonaScript AI (Full),How creators can avoid burnout with a repeatable writing system,85.4,79.3,2.0,0.04
+Baseline (No Memory),Structuring a 5-second YouTube hook without clickbait,6.7,49.7,3.4,0.02
+Knowledge-Only (RAG),Structuring a 5-second YouTube hook without clickbait,85.2,78.0,2.3,0.03
+Style-Only,Structuring a 5-second YouTube hook without clickbait,8.6,52.1,3.5,0.02
+PersonaScript AI (Full),Structuring a 5-second YouTube hook without clickbait,84.7,77.5,2.4,0.04
+Baseline (No Memory),Turning rough daily notes into high-retention video scripts,9.7,51.0,3.1,0.02
+Knowledge-Only (RAG),Turning rough daily notes into high-retention video scripts,85.2,78.9,2.1,0.03
+Style-Only,Turning rough daily notes into high-retention video scripts,11.5,53.5,3.2,0.02
+PersonaScript AI (Full),Turning rough daily notes into high-retention video scripts,84.7,78.0,2.3,0.04
+Baseline (No Memory),Why conversational pacing beats textbook explanations on camera,11.1,51.0,3.1,0.02
+Knowledge-Only (RAG),Why conversational pacing beats textbook explanations on camera,85.8,78.9,2.1,0.04
+Style-Only,Why conversational pacing beats textbook explanations on camera,12.9,53.5,3.2,0.02
+PersonaScript AI (Full),Why conversational pacing beats textbook explanations on camera,85.2,78.0,2.3,0.04
+Baseline (No Memory),Using past project examples to build audience trust,11.4,51.0,3.1,0.02
+Knowledge-Only (RAG),Using past project examples to build audience trust,84.7,78.9,2.1,0.03
+Style-Only,Using past project examples to build audience trust,16.6,53.5,3.2,0.05
+PersonaScript AI (Full),Using past project examples to build audience trust,84.2,78.0,2.3,0.04
