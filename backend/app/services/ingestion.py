@@ -13,6 +13,7 @@ from ..config import LLMSettings, UPLOADS_DIR
 
 TEXT_EXTENSIONS = {".txt", ".md", ".csv", ".srt", ".vtt"}
 PDF_EXTENSIONS = {".pdf"}
+DOCX_EXTENSIONS = {".docx"}
 VIDEO_EXTENSIONS = {".mp4", ".mov", ".mkv", ".webm", ".avi", ".m4v"}
 AUDIO_EXTENSIONS = {".mp3", ".wav", ".m4a", ".ogg", ".flac", ".aac"}
 
@@ -23,6 +24,8 @@ def detect_source_type(filename: str) -> str:
     ext = Path(filename).suffix.lower()
     if ext in PDF_EXTENSIONS:
         return "pdf"
+    if ext in DOCX_EXTENSIONS:
+        return "docx"
     if ext in VIDEO_EXTENSIONS:
         return "video"
     if ext in AUDIO_EXTENSIONS:
@@ -49,6 +52,14 @@ def extract_text_from_pdf(file_path: Path) -> str:
         if text.strip():
             pages.append(text.strip())
     return "\n\n".join(pages)
+
+
+def extract_text_from_docx(file_path: Path) -> str:
+    from docx import Document
+
+    doc = Document(str(file_path))
+    paragraphs = [p.text.strip() for p in doc.paragraphs if p.text and p.text.strip()]
+    return "\n\n".join(paragraphs)
 
 
 def extract_text_from_file(file_path: Path) -> str:
@@ -108,6 +119,8 @@ def process_uploaded_file(file_path: Path, filename: str, llm_settings: LLMSetti
 
     if source_type == "pdf":
         text = extract_text_from_pdf(file_path)
+    elif source_type == "docx":
+        text = extract_text_from_docx(file_path)
     elif source_type == "video":
         audio_path = file_path.with_suffix(".wav")
         try:

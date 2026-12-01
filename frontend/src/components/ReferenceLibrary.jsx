@@ -14,6 +14,7 @@ import { api } from "../api/client";
 const TYPE_BADGE = {
   script: "bg-indigo-50 text-indigo-700",
   pdf: "bg-rose-50 text-rose-700",
+  docx: "bg-blue-50 text-blue-700",
   video: "bg-amber-50 text-amber-700",
   audio: "bg-purple-50 text-purple-700",
   text: "bg-slate-100 text-slate-700",
@@ -143,7 +144,7 @@ export default function ReferenceLibrary({ personaId, sources, onSourcesChange }
           ref={fileInputRef}
           type="file"
           multiple
-          accept=".txt,.md,.pdf,.mp4,.mov,.mkv,.webm,.mp3,.wav,.m4a"
+          accept=".txt,.md,.pdf,.docx,.mp4,.mov,.mkv,.webm,.mp3,.wav,.m4a"
           onChange={(e) => handleFiles(e.target.files)}
           className="hidden"
         />
@@ -161,7 +162,7 @@ export default function ReferenceLibrary({ personaId, sources, onSourcesChange }
             </div>
             <h2 className="text-base font-semibold text-slate-900">Upload Reference Materials</h2>
             <p className="mt-1 max-w-md text-xs text-slate-500">
-              Drop previous scripts, PDFs, text files, or videos (.mp4, .mov, .mp3, .wav). Videos are automatically transcribed with Whisper.
+              Drop previous scripts, PDFs, Word docs (.docx), text files, or videos (.mp4, .mov, .mp3, .wav). Videos are automatically transcribed with Whisper.
             </p>
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
               <button
